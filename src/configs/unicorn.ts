@@ -3,6 +3,8 @@ import { defineConfig } from "eslint/config";
 
 import { JAVASCRIPT_FILES, TYPESCRIPT_FILES } from "../file-types.js";
 
+export const importStyles = { path: { named: true } };
+
 export default defineConfig([
   {
     extends: [unicornPlugin.configs.recommended],
@@ -59,11 +61,7 @@ export default defineConfig([
       "unicorn/import-style": [
         "error",
         {
-          styles: {
-            path: {
-              named: true,
-            },
-          },
+          styles: importStyles,
         },
       ],
       /**

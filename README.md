@@ -122,6 +122,7 @@ export default defineConfig(
 
 The React config automatically:
 
+- Requires named React imports (e.g. `import { useState } from "react"`) via `unicorn/import-style`; violations are not autofixed
 - Uses ESLint React's `strict-type-checked` preset for TypeScript files and `strict-typescript` for JavaScript/JSX
 - Enables `import/no-default-export` as a warning
 - Relaxes it for Next.js convention files (`page.tsx`, `layout.tsx`, `route.ts`, etc.) and config/story files
