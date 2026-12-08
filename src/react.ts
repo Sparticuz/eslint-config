@@ -1,5 +1,4 @@
 import nextPlugin from "@next/eslint-plugin-next";
-import unicornPlugin from "eslint-plugin-unicorn";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
 
@@ -47,7 +46,6 @@ export default new ConfigArray(
     {
       files: [...JAVASCRIPT_FILES, ...TYPESCRIPT_FILES],
       name: "@sparticuz/eslint-config/react",
-      plugins: { unicorn: unicornPlugin },
       rules: {
         "@eslint-react/kit/function-component-definition": "warn",
         "import-x/no-default-export": "warn",
