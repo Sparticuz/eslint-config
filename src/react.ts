@@ -9,7 +9,6 @@ import jsxA11yConfig from "./configs/jsxa11y.js";
 import reactKitConfig from "./configs/react-kit.js";
 import reactRefreshConfig from "./configs/react-refresh.js";
 import reactConfigs from "./configs/react.js";
-import { importStyles } from "./configs/unicorn.js";
 import {
   JAVASCRIPT_FILES,
   JSX_FILES,
@@ -54,7 +53,7 @@ export default new ConfigArray(
         "import-x/no-default-export": "warn",
         "unicorn/import-style": [
           "error",
-          { styles: { ...importStyles, react: { named: true } } },
+          { styles: { path: { named: true }, react: { named: true } } },
         ],
       },
     },
