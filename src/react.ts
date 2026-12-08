@@ -5,7 +5,6 @@ import globals from "globals";
 import { ConfigArray } from "./config-array.js";
 import importConfig from "./configs/import.js";
 import jsxA11yConfig from "./configs/jsxa11y.js";
-import reactImportConfig from "./configs/react-import.js";
 import reactKitConfig from "./configs/react-kit.js";
 import reactRefreshConfig from "./configs/react-refresh.js";
 import reactConfigs from "./configs/react.js";
@@ -27,7 +26,6 @@ export default new ConfigArray(
     ...importConfig,
     ...reactKitConfig,
     ...reactRefreshConfig,
-    ...reactImportConfig,
     {
       files: [...JAVASCRIPT_FILES, ...TYPESCRIPT_FILES],
       languageOptions: {
@@ -51,6 +49,10 @@ export default new ConfigArray(
       rules: {
         "@eslint-react/kit/function-component-definition": "warn",
         "import-x/no-default-export": "warn",
+        "unicorn/import-style": [
+          "error",
+          { styles: { path: { named: true }, react: { named: true } } },
+        ],
       },
     },
 

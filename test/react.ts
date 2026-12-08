@@ -42,3 +42,24 @@ assert.equal(javascriptResult.fatalErrorCount, 0);
 assert.ok(
   javascriptResult.messages.some(({ ruleId }) => ruleId === "no-undef"),
 );
+
+for (const [importClause, expectedSeverity] of [
+  ["{ useState }", undefined],
+  ["React", 2],
+  ["* as React", 2],
+  ["React, { useState }", 2],
+] as const) {
+  const [importResult] = await eslint.lintText(
+    `import ${importClause} from "react";`,
+    { filePath: "component.jsx" },
+  );
+
+  assert.ok(importResult);
+  assert.equal(importResult.fatalErrorCount, 0);
+  assert.equal(
+    importResult.messages.find(({ ruleId }) => ruleId === "unicorn/import-style")
+      ?.severity,
+    expectedSeverity,
+    importClause,
+  );
+}
