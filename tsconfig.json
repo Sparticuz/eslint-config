@@ -2,28 +2,14 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "display": "Base Default TSConfig",
   "extends": [
-    "@tsconfig/node24/tsconfig.json",
+    "@tsconfig/node26/tsconfig.json",
     "@tsconfig/strictest/tsconfig.json"
   ],
   "compilerOptions": {
-    "target": "es2024",
-    "moduleDetection": "force",
-
     "checkJs": true,
-    "exactOptionalPropertyTypes": false,
-    "noPropertyAccessFromIndexSignature": false,
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
     "verbatimModuleSyntax": true,
     "noEmit": true,
-
-    "declaration": true,
-    "declarationMap": false,
-    "sourceMap": true,
-
-    "outDir": "dist",
-    "resolveJsonModule": true,
-    "types": ["node"]
+    "declaration": true
   },
   "include": [
     "**/*.ts",

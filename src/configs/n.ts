@@ -22,7 +22,9 @@ export default defineConfig([
       "eslint.config.ts",
       "vitest.config.ts",
     ],
-    plugins: nodePlugin.configs["flat/recommended"].plugins,
+    plugins: {
+      n: nodePlugin,
+    },
     rules: {
       /**
        * Don't require items to be published for tests and config files

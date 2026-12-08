@@ -4,7 +4,6 @@
     "outDir": "dist",
     "rootDir": "src",
     "removeComments": true,
-    "sourceMap": false,
     "noEmit": false
   },
   "exclude": [

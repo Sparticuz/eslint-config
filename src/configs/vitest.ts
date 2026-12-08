@@ -13,7 +13,7 @@ export default defineConfig({
     },
   },
   name: "@sparticuz/eslint-config/vitest.ts",
-  plugins: nodePlugin.configs["flat/recommended"].plugins,
+  plugins: { n: nodePlugin },
   rules: {
     /**
      * Vite will already be there because of vitest

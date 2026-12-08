@@ -7,7 +7,7 @@ Included in the readme is also Typescript, Prettier, Vitest configs for bootstra
 ## Install
 
 ```sh
-npm install --save-dev @sparticuz/eslint-config typescript-eslint typescript prettier vitest @tsconfig/node24 @tsconfig/strictest
+npm install --save-dev @sparticuz/eslint-config typescript-eslint typescript prettier vitest @tsconfig/node26 @tsconfig/strictest
 ```
 
 ## Available Exports
@@ -33,17 +33,13 @@ You can override bundled plugin rules by appending a config object after spreadi
 import myConfig from "@sparticuz/eslint-config";
 import { defineConfig } from "eslint/config";
 
-export default defineConfig(
-  { ignores: ["dist"] },
-  ...myConfig,
-  {
-    rules: {
-      // Override rules from any bundled plugin — no extra imports needed
-      "unicorn/no-null": "error",
-      "@typescript-eslint/no-unused-vars": "error",
-    },
+export default defineConfig({ ignores: ["dist"] }, ...myConfig, {
+  rules: {
+    // Override rules from any bundled plugin — no extra imports needed
+    "unicorn/no-null": "error",
+    "@typescript-eslint/no-unused-vars": "error",
   },
-);
+});
 ```
 
 All exports also expose an optional `with()` convenience method. It appends overrides with the bundled plugins merged in and supports file-scoped overrides:
@@ -207,16 +203,11 @@ export default config;
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "display": "Base Default TSConfig",
-  "extends": ["@tsconfig/node24/tsconfig", "@tsconfig/strictest/tsconfig"],
+  "extends": ["@tsconfig/node26/tsconfig", "@tsconfig/strictest/tsconfig"],
   "compilerOptions": {
     "declaration": true,
     "declarationMap": true,
-    "exactOptionalPropertyTypes": false,
-    "module": "NodeNext",
-    "moduleResolution": "nodenext",
-    "noUnusedLocals": false,
     "outDir": "dist",
-    "resolveJsonModule": true,
     "sourceMap": true,
     "verbatimModuleSyntax": true
   },
